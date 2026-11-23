@@ -1,0 +1,44 @@
+# =============================================================================
+# figure_inputs.yml -- inputs for the coverage-reduction response-surface figures
+# -----------------------------------------------------------------------------
+# Summary-level values only; no respondent-level data. Read by the export and
+# plotting scripts in ../script. Coverage reductions r are proportions in [0, 0.75]
+# (the surrogate's support).
+# =============================================================================
+
+# Bounding box drawn on the incidence-rate-ratio surface (marginal min-max of the
+# elicited effective coverage reductions; NOT a joint respondent range).
+coverage_box:
+  r_prep: [0.022, 0.619]   # proportional reduction in PrEP use
+  r_vs:   [0.007, 0.340]   # proportional reduction in viral suppression (ART adherence proxy)
+
+# Median effective coverage reductions (the filled dot and label on the surface and
+# the median incidence trajectories). The PrEP-only component is (r_prep, 0) and the
+# ART-only component is (0, r_vs).
+# Both channels' medians: (r_prep, r_vs) = (0.297, 0.088), final-year IRR about 1.43.
+# Set both to null to omit the dot/label and the median trajectories (the scripts
+# still run).
+median_r:
+  r_prep: 0.297
+  r_vs: 0.088
+
+# Other-access shares gamma (share of users who keep access by other means) used
+# for the hypothetical funding-space figures: r = Delta * (1 - gamma). The median
+# case drives the funding-space figure; all three cases drive the slices figure.
+other_access:
+  lower:  {gamma_prep: 0.30, gamma_art: 0.56}
+  median: {gamma_prep: 0.40, gamma_art: 0.75}
+  higher: {gamma_prep: 0.50, gamma_art: 0.94}
+
+# Hypothetical named policies on the funding axes (Delta_prevention, Delta_Medicaid).
+# S1: prevention funding halved (illustrative, no external source).
+# S2: Medicaid coverage loss of 0.536 (AFC estimate: 10,000 of 18,640 people with HIV in Illinois).
+# S3: both.
+# Expected final-year IRRs at the median other-access shares: S1 1.19, S2 1.35, S3 1.57.
+policies:
+  S1: [0.5, 0.0]
+  S2: [0.0, 0.536]
+  S3: [0.5, 0.536]
+
+# Survey-free reference reductions for the trajectory tables/figure.
+reference_reductions: [0.10, 0.25, 0.40]
